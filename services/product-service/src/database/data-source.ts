@@ -12,6 +12,6 @@ export default new DataSource({
   password: process.env.DB_PASSWORD || 'postgres',
   database: process.env.DB_DATABASE || 'product_db',
   entities: [Product],
-  migrations: ['dist/database/migrations/*.js'],
+  migrations: ['dist/database/migrations/*.js', 'dist/database/seeds/*.js'],
   synchronize: false,
 });

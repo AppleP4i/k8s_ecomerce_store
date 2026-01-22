@@ -1,1 +1,21 @@
 .planning/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# NestJS Swagger metadata (auto-generated)
+**/metadata.ts
+
+# IDE
+.idea/
+.vscode/
+
+# Environment
+.env
+
+# OS
+.DS_Store
+Thumbs.db
