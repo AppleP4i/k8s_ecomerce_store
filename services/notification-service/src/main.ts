@@ -30,6 +30,7 @@ async function bootstrap() {
       },
       consumer: {
         groupId: 'notification-service-consumer',
+        allowAutoTopicCreation: true,
       },
     },
   });

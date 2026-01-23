@@ -47,6 +47,7 @@ async function bootstrap() {
       },
       consumer: {
         groupId: 'payment-service-consumer',
+        allowAutoTopicCreation: true,
       },
     },
   });

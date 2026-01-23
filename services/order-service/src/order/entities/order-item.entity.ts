@@ -3,6 +3,7 @@ import {
   PrimaryGeneratedColumn,
   Column,
   ManyToOne,
+  Relation,
 } from 'typeorm';
 import { Order } from './order.entity';
 
@@ -29,5 +30,5 @@ export class OrderItem {
   quantity: number;
 
   @ManyToOne(() => Order, (order) => order.items)
-  order: Order;
+  order: Relation<Order>;
 }

@@ -12,6 +12,12 @@ import {
       help: 'Total number of orders created',
     }),
   ],
-  exports: [PrometheusModule],
+  exports: [
+    PrometheusModule,
+    makeCounterProvider({
+      name: 'orders_created_total',
+      help: 'Total number of orders created',
+    }),
+  ],
 })
 export class MetricsModule {}

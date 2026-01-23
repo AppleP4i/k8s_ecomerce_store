@@ -44,6 +44,7 @@ async function bootstrap() {
       },
       consumer: {
         groupId: 'order-service-consumer',
+        allowAutoTopicCreation: true,
       },
     },
   });

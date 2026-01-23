@@ -5,6 +5,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   OneToMany,
+  Relation,
 } from 'typeorm';
 import { OrderItem } from './order-item.entity';
 
@@ -39,7 +40,7 @@ export class Order {
     cascade: true,
     eager: true,
   })
-  items: OrderItem[];
+  items: Relation<OrderItem[]>;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;

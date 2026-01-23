@@ -1,6 +1,5 @@
 import { DataSource } from 'typeorm';
 import * as dotenv from 'dotenv';
-import { Product } from '../product/entities/product.entity';
 
 dotenv.config();
 
@@ -11,7 +10,7 @@ export default new DataSource({
   username: process.env.DB_USERNAME || 'postgres',
   password: process.env.DB_PASSWORD || 'postgres',
   database: process.env.DB_DATABASE || 'product_db',
-  entities: [Product],
+  entities: ['dist/**/*.entity.js'],
   migrations: ['dist/database/migrations/*.js', 'dist/database/seeds/*.js'],
   synchronize: false,
 });

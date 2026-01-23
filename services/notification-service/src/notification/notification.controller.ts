@@ -17,9 +17,10 @@ export class NotificationController {
 
   @EventPattern('order.created')
   async handleOrderCreated(
-    @Payload() message: { value: KafkaEventEnvelope<OrderCreatedData> },
+    @Payload() message: any,
   ): Promise<void> {
-    const { correlationId, data } = message.value;
+    const envelope = message?.value || message;
+    const { correlationId, data } = envelope;
 
     await this.notificationService.createNotification(
       'order.created',
@@ -35,9 +36,10 @@ export class NotificationController {
 
   @EventPattern('payment.completed')
   async handlePaymentCompleted(
-    @Payload() message: { value: KafkaEventEnvelope<PaymentCompletedData> },
+    @Payload() message: any,
   ): Promise<void> {
-    const { correlationId, data } = message.value;
+    const envelope = message?.value || message;
+    const { correlationId, data } = envelope;
 
     await this.notificationService.createNotification(
       'payment.completed',
@@ -49,9 +51,10 @@ export class NotificationController {
 
   @EventPattern('payment.failed')
   async handlePaymentFailed(
-    @Payload() message: { value: KafkaEventEnvelope<PaymentFailedData> },
+    @Payload() message: any,
   ): Promise<void> {
-    const { correlationId, data } = message.value;
+    const envelope = message?.value || message;
+    const { correlationId, data } = envelope;
 
     await this.notificationService.createNotification(
       'payment.failed',

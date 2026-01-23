@@ -13,6 +13,13 @@ import {
       labelNames: ['event_type'],
     }),
   ],
-  exports: [PrometheusModule],
+  exports: [
+    PrometheusModule,
+    makeCounterProvider({
+      name: 'notifications_created_total',
+      help: 'Total notifications created',
+      labelNames: ['event_type'],
+    }),
+  ],
 })
 export class MetricsModule {}

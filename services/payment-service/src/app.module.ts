@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { ClientsModule, Transport } from '@nestjs/microservices';
 import { ClsModule } from 'nestjs-cls';
 import { v4 as uuid } from 'uuid';
 import { HealthModule } from './common/health/health.module';
@@ -39,18 +38,6 @@ import { validate } from './common/config/env.validation';
           req.headers['x-correlation-id'] ?? uuid(),
       },
     }),
-    ClientsModule.register([
-      {
-        name: 'KAFKA_SERVICE',
-        transport: Transport.KAFKA,
-        options: {
-          client: {
-            clientId: 'payment-producer',
-            brokers: [process.env.KAFKA_BROKER || 'localhost:9092'],
-          },
-        },
-      },
-    ]),
     HealthModule,
     MetricsModule,
     LoggingModule,

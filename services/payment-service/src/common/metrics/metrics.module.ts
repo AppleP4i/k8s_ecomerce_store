@@ -16,6 +16,16 @@ import {
       help: 'Total failed payments',
     }),
   ],
-  exports: [PrometheusModule],
+  exports: [
+    PrometheusModule,
+    makeCounterProvider({
+      name: 'payment_success_total',
+      help: 'Total successful payments',
+    }),
+    makeCounterProvider({
+      name: 'payment_failure_total',
+      help: 'Total failed payments',
+    }),
+  ],
 })
 export class MetricsModule {}

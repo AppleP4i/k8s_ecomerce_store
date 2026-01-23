@@ -6,11 +6,13 @@ import { Order } from './entities/order.entity';
 import { OrderItem } from './entities/order-item.entity';
 import { OrderController } from './order.controller';
 import { OrderService } from './order.service';
+import { MetricsModule } from '../common/metrics/metrics.module';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([Order, OrderItem]),
     HttpModule,
+    MetricsModule,
     ClientsModule.register([
       {
         name: 'KAFKA_SERVICE',
