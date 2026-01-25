@@ -12,7 +12,7 @@ Build a complete, demo-ready microservice e-commerce platform with end-to-end De
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Service Foundation** - Five NestJS services running end-to-end via Docker Compose with Kafka, PostgreSQL, and full operational endpoints
+- [x] **Phase 1: Service Foundation** - Five NestJS services running end-to-end via Docker Compose with Kafka, PostgreSQL, and full operational endpoints
 - [ ] **Phase 2: Kubernetes and Delivery Pipeline** - All services deployed on minikube/k3s with Helm charts, GitLab CI, and ArgoCD GitOps
 - [ ] **Phase 3: Observability, Automation, and Validation** - Prometheus/Grafana monitoring, ELK logging, Ansible provisioning, and k6 load testing
 
@@ -31,15 +31,15 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 6 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Product Service (CRUD, cross-cutting patterns, Dockerfile)
-- [ ] 01-02-PLAN.md — Order Service (hybrid HTTP+Kafka, product validation, event emission)
-- [ ] 01-03-PLAN.md — Payment Service (Kafka consumer/producer, mock processing)
-- [ ] 01-04-PLAN.md — Notification Service (multi-event consumer, persistence)
-- [ ] 01-05-PLAN.md — API Gateway (proxy routing, Swagger aggregation)
-- [ ] 01-06-PLAN.md — Docker Compose integration, seed data, end-to-end verification
+- [x] 01-01-PLAN.md — Product Service (CRUD, cross-cutting patterns, Dockerfile)
+- [x] 01-02-PLAN.md — Order Service (hybrid HTTP+Kafka, product validation, event emission)
+- [x] 01-03-PLAN.md — Payment Service (Kafka consumer/producer, mock processing)
+- [x] 01-04-PLAN.md — Notification Service (multi-event consumer, persistence)
+- [x] 01-05-PLAN.md — API Gateway (proxy routing, Swagger aggregation)
+- [x] 01-06-PLAN.md — Docker Compose integration, seed data, end-to-end verification
 
 ### Phase 2: Kubernetes and Delivery Pipeline
-**Goal**: All services are deployed and reachable on a local minikube/k3s cluster via Nginx Ingress, HPA is configured and shows numeric CPU targets, and a git push triggers CI that builds+tags images and ArgoCD syncs the cluster automatically
+**Goal**: All services are deployed and reachable on a local k3s cluster via NGINX Ingress, HPA is configured and shows numeric CPU targets, and a git push triggers CI that builds+tags images and ArgoCD syncs the cluster automatically
 **Depends on**: Phase 1
 **Requirements**: K8S-01, K8S-02, K8S-03, K8S-04, K8S-05, K8S-06, HELM-01, HELM-02, HELM-03, CICD-01, CICD-02, CICD-03, CICD-04, CICD-05
 **Success Criteria** (what must be TRUE):
@@ -47,9 +47,13 @@ Plans:
   2. `kubectl describe hpa` for any service shows a numeric CPU utilization value, not `<unknown>`
   3. A GitLab CI pipeline run completes all stages (lint, test, build, push) and produces a Docker image tagged with the commit SHA
   4. An ArgoCD Application for each service is Synced and Healthy in the ArgoCD UI after a Helm chart change is pushed to Git
-**Plans**: TBD
+**Plans**: 4 plans
 
-Plans: TBD (populated by plan-phase)
+Plans:
+- [ ] 02-01-PLAN.md — Helm charts for product-service, order-service, payment-service (Deployment, Service, ConfigMap, Secret, HPA)
+- [ ] 02-02-PLAN.md — Helm charts for notification-service and api-gateway (including NGINX Ingress)
+- [ ] 02-03-PLAN.md — GitLab CI monorepo pipeline (4 stages: lint, test, build, push)
+- [ ] 02-04-PLAN.md — ArgoCD Application CRDs and infrastructure setup documentation
 
 ### Phase 3: Observability, Automation, and Validation
 **Goal**: All services are visible in Prometheus and Grafana with meaningful dashboards, structured logs from every pod are queryable in Kibana, Ansible can provision a fresh cluster from zero, and k6 load tests demonstrate the system holds up under concurrent traffic
@@ -71,6 +75,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Service Foundation | 4/6 | In Progress|  |
-| 2. Kubernetes and Delivery Pipeline | 0/TBD | Not started | - |
+| 1. Service Foundation | 6/6 | Complete | 2026-03-06 |
+| 2. Kubernetes and Delivery Pipeline | 0/4 | Planning complete | - |
 | 3. Observability, Automation, and Validation | 0/TBD | Not started | - |

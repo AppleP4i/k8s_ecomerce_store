@@ -15,7 +15,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **PROD-04**: User can update a product's details
 - [x] **PROD-05**: User can delete a product
 - [x] **PROD-06**: Stock quantity is tracked and decremented when orders reference the product
-- [ ] **PROD-07**: Seed data includes 10-20 sample products across 3-5 categories
+- [x] **PROD-07**: Seed data includes 10-20 sample products across 3-5 categories
 
 ### Order Service
 
@@ -65,9 +65,9 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Docker & Compose
 
 - [x] **DOCK-01**: Multi-stage Dockerfile per service (build + runtime, target <200MB image)
-- [ ] **DOCK-02**: Docker Compose brings up all 5 services + 4 PostgreSQL instances + Kafka (KRaft, no ZooKeeper)
-- [ ] **DOCK-03**: Docker Compose includes health checks for all containers
-- [ ] **DOCK-04**: All TypeScript compiles without errors (tsc --noEmit passes)
+- [x] **DOCK-02**: Docker Compose brings up all 5 services + 4 PostgreSQL instances + Kafka (KRaft, no ZooKeeper)
+- [x] **DOCK-03**: Docker Compose includes health checks for all containers
+- [x] **DOCK-04**: All TypeScript compiles without errors (tsc --noEmit passes)
 
 ### Kubernetes
 
