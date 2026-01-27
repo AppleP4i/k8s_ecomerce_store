@@ -1,0 +1,7 @@
+Payment Service has been deployed successfully.
+
+Access the service via port-forward:
+
+  kubectl port-forward svc/{{ include "payment-service.fullname" . }} {{ .Values.service.port }}:{{ .Values.service.port }} -n {{ .Release.Namespace }}
+
+Then visit: http://localhost:{{ .Values.service.port }}/health
