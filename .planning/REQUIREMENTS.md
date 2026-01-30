@@ -71,26 +71,26 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Kubernetes
 
-- [x] **K8S-01**: Deployment manifest per service with resource requests/limits
-- [x] **K8S-02**: Service (ClusterIP) manifest per service
-- [x] **K8S-03**: ConfigMap per service for environment variables
+- [ ] **K8S-01**: Deployment manifest per service with resource requests/limits
+- [ ] **K8S-02**: Service (ClusterIP) manifest per service
+- [ ] **K8S-03**: ConfigMap per service for environment variables
 - [ ] **K8S-04**: NGINX Ingress routing by path prefix to all services
-- [x] **K8S-05**: HPA per service with CPU-based autoscaling thresholds
-- [x] **K8S-06**: Separate liveness and readiness probes on each Deployment
+- [ ] **K8S-05**: HPA per service with CPU-based autoscaling thresholds
+- [ ] **K8S-06**: Separate liveness and readiness probes on each Deployment
 
 ### Helm
 
-- [x] **HELM-01**: Helm chart per service with parameterized values.yaml
-- [x] **HELM-02**: Values include: image tag, replicas, resource limits, env vars
+- [ ] **HELM-01**: Helm chart per service with parameterized values.yaml
+- [ ] **HELM-02**: Values include: image tag, replicas, resource limits, env vars
 - [ ] **HELM-03**: Helm charts deployable to minikube/k3s
 
 ### CI/CD
 
-- [x] **CICD-01**: GitLab CI pipeline with stages: lint → test → build → push
-- [x] **CICD-02**: Docker images tagged with commit SHA (${CI_COMMIT_SHORT_SHA}) for traceability
-- [x] **CICD-03**: Pipeline fails if TypeScript strict mode compilation has errors (tsc --noEmit gate)
-- [x] **CICD-04**: ArgoCD Application CRD per service pointing at Helm chart
-- [x] **CICD-05**: ArgoCD sync policy: automated with self-heal
+- [ ] **CICD-01**: GitLab CI pipeline with stages: lint → test → build → push
+- [ ] **CICD-02**: Docker images tagged with commit SHA (${CI_COMMIT_SHORT_SHA}) for traceability
+- [ ] **CICD-03**: Pipeline fails if TypeScript strict mode compilation has errors (tsc --noEmit gate)
+- [ ] **CICD-04**: ArgoCD Application CRD per service pointing at Helm chart
+- [ ] **CICD-05**: ArgoCD sync policy: automated with self-heal
 
 ### Monitoring
 

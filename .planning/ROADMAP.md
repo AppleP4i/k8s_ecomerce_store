@@ -52,8 +52,8 @@ Plans:
 Plans:
 - [ ] 02-01-PLAN.md — Helm charts for product-service, order-service, payment-service (Deployment, Service, ConfigMap, Secret, HPA)
 - [ ] 02-02-PLAN.md — Helm charts for notification-service and api-gateway (including NGINX Ingress)
-- [x] 02-03-PLAN.md — GitLab CI monorepo pipeline (4 stages: lint, test, build, push)
-- [x] 02-04-PLAN.md — ArgoCD Application CRDs and infrastructure setup documentation
+- [ ] 02-03-PLAN.md — GitLab CI monorepo pipeline (4 stages: lint, test, build, push)
+- [ ] 02-04-PLAN.md — ArgoCD Application CRDs and infrastructure setup documentation
 
 ### Phase 3: Observability, Automation, and Validation
 **Goal**: All services are visible in Prometheus and Grafana with meaningful dashboards, structured logs from every pod are queryable in Kibana, Ansible can provision a fresh cluster from zero, and k6 load tests demonstrate the system holds up under concurrent traffic
@@ -76,5 +76,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Service Foundation | 6/6 | Complete | 2026-03-06 |
-| 2. Kubernetes and Delivery Pipeline | 4/4 | Complete | 2026-03-08 |
+| 2. Kubernetes and Delivery Pipeline | 0/4 | Planning complete | - |
 | 3. Observability, Automation, and Validation | 0/TBD | Not started | - |
