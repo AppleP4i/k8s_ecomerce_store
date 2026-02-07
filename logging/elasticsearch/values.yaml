@@ -1,0 +1,35 @@
+# Elasticsearch Helm values for elastic/elasticsearch chart v8.5.1
+# Single-node configuration for local k3s deployment
+# Source: elastic/helm-charts docs + GitHub issues #1759
+
+replicas: 1
+minimumMasterNodes: 1
+
+esConfig:
+  elasticsearch.yml: |
+    discovery.type: single-node
+
+resources:
+  requests:
+    cpu: "200m"
+    memory: "1Gi"
+  limits:
+    cpu: "500m"
+    memory: "1.5Gi"
+
+# Conservative JVM heap for k3s (half of memory limit)
+esJavaOpts: "-Xms512m -Xmx512m"
+
+volumeClaimTemplate:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 10Gi
+
+# Single-node doesn't need anti-affinity
+antiAffinity: "soft"
+
+# Disable security for local demo (not production)
+extraEnvs:
+  - name: xpack.security.enabled
+    value: "false"

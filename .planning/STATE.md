@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: completed
-stopped_at: Completed 01-06-PLAN.md — Phase 1 complete
-last_updated: "2026-03-06T10:41:40.517Z"
-last_activity: 2026-03-06 — Docker Compose integration and end-to-end verification (plan 6 of 6 in Phase 1)
+stopped_at: Completed 02-02-PLAN.md
+last_updated: "2026-03-07T22:45:16.391Z"
+last_activity: 2026-03-08 — ArgoCD Application CRDs and infrastructure setup (plan 4 of 4 in Phase 2)
 progress:
   total_phases: 3
-  completed_phases: 1
-  total_plans: 6
-  completed_plans: 6
+  completed_phases: 2
+  total_plans: 10
+  completed_plans: 10
   percent: 100
 ---
 
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-05)
 
 **Core value:** Demonstrate a complete, working microservice architecture with end-to-end DevOps pipeline — from code to deployment to monitoring — that compiles, runs, and can be demoed locally on minikube/k3s
-**Current focus:** Phase 1 complete — ready for Phase 2
+**Current focus:** Phase 2 complete — ready for Phase 3
 
 ## Current Position
 
-Phase: 1 of 3 (Service Foundation) -- COMPLETE
-Plan: 6 of 6 in current phase
-Status: Phase 1 Complete
-Last activity: 2026-03-06 — Docker Compose integration and end-to-end verification (plan 6 of 6 in Phase 1)
+Phase: 2 of 3 (Kubernetes and Delivery Pipeline) -- COMPLETE
+Plan: 4 of 4 in current phase
+Status: Phase 2 Complete
+Last activity: 2026-03-08 — ArgoCD Application CRDs and infrastructure setup (plan 4 of 4 in Phase 2)
 
 Progress: [██████████] 100%
 
@@ -54,6 +54,10 @@ Progress: [██████████] 100%
 | Phase 01 P01 | 6min | 2 tasks | 25 files |
 | Phase 01 P02 | 7min | 2 tasks | 25 files |
 | Phase 01 P06 | 3min | 2 tasks | 25 files |
+| Phase 02 P03 | 2min | 1 task | 1 file |
+| Phase 02 P04 | 2min | 2 tasks | 7 files |
+| Phase 02 P01 | 3min | 3 tasks | 27 files |
+| Phase 02 P02 | 2min | 2 tasks | 18 files |
 
 ## Accumulated Context
 
@@ -81,6 +85,17 @@ Recent decisions affecting current work:
 - [Phase 01]: Glob-based entity loading in data-source.ts to avoid circular dependency issues at CLI level
 - [Phase 01]: Relation<> type wrappers on TypeORM bidirectional relationships for SWC compiler compatibility
 - [Phase 01]: npm install over npm ci in Dockerfiles for build reliability without strict lock file
+- [Phase 02]: YAML anchors for DRY change detection rules across 20 CI jobs
+- [Phase 02]: Docker rebuild in push stage (images don't persist between GitLab CI jobs)
+- [Phase 02]: [ci skip] in GitOps commit messages to prevent infinite pipeline loops
+- [Phase 02]: ArgoCD raw manifests install over Helm chart for simplicity
+- [Phase 02]: Resources finalizer on ArgoCD Applications for clean deletion
+- [Phase 02]: Bitnami-style DB_HOST naming (<release>-postgresql) for Helm sub-chart compatibility
+- [Phase 02]: envFrom with configMapRef + secretRef pattern for clean env injection in Helm charts
+- [Phase 02]: Conditional replicas (if not autoscaling.enabled) to avoid HPA conflicts
+- [Phase 02]: api-gateway has no Secret template (no database) -- configMapRef only in envFrom
+- [Phase 02]: Ingress without rewrite-target annotation (fixes k8s/ingress.yaml bug per RESEARCH)
+- [Phase 02]: Service URL env vars use K8s DNS names (e.g., http://product-service:3001) in api-gateway ConfigMap
 
 ### Pending Todos
 
@@ -94,6 +109,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-06T10:41:40.513Z
-Stopped at: Completed 01-06-PLAN.md — Phase 1 complete
+Last session: 2026-03-07T22:45:16.387Z
+Stopped at: Completed 02-02-PLAN.md
 Resume file: None

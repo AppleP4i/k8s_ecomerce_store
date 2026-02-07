@@ -52,8 +52,8 @@ Plans:
 Plans:
 - [ ] 02-01-PLAN.md — Helm charts for product-service, order-service, payment-service (Deployment, Service, ConfigMap, Secret, HPA)
 - [ ] 02-02-PLAN.md — Helm charts for notification-service and api-gateway (including NGINX Ingress)
-- [ ] 02-03-PLAN.md — GitLab CI monorepo pipeline (4 stages: lint, test, build, push)
-- [ ] 02-04-PLAN.md — ArgoCD Application CRDs and infrastructure setup documentation
+- [x] 02-03-PLAN.md — GitLab CI monorepo pipeline (4 stages: lint, test, build, push)
+- [x] 02-04-PLAN.md — ArgoCD Application CRDs and infrastructure setup documentation
 
 ### Phase 3: Observability, Automation, and Validation
 **Goal**: All services are visible in Prometheus and Grafana with meaningful dashboards, structured logs from every pod are queryable in Kibana, Ansible can provision a fresh cluster from zero, and k6 load tests demonstrate the system holds up under concurrent traffic
@@ -63,18 +63,22 @@ Plans:
   1. All 5 service /metrics endpoints appear as UP targets in Prometheus; Grafana dashboards display orders_created_total and payment_success_total business metrics updating in real time
   2. A structured JSON log entry from any service pod is findable in Kibana by service name and correlation ID (requestId)
   3. Running `ansible-playbook` on a clean machine results in a fully provisioned minikube/k3s cluster with required namespaces and addons — idempotent on re-run
-  4. A k6 run against the order creation → payment → notification flow completes without connection errors; HPA for at least one service triggers additional replicas under sustained load
-**Plans**: TBD
+  4. A k6 run against the order creation -> payment -> notification flow completes without connection errors; HPA for at least one service triggers additional replicas under sustained load
+**Plans**: 4 plans
 
-Plans: TBD (populated by plan-phase)
+Plans:
+- [ ] 03-01-PLAN.md — Prometheus/Grafana monitoring stack (kube-prometheus-stack values, ServiceMonitors, dashboards, alerts)
+- [ ] 03-02-PLAN.md — ELK logging stack (Elasticsearch, Kibana, Filebeat values, saved objects)
+- [ ] 03-03-PLAN.md — k6 load test scripts (product CRUD, order flow, ramp-up/spike/stress scenarios)
+- [ ] 03-04-PLAN.md — Ansible provisioning playbooks (k3s, namespaces, ingress, monitoring, logging roles)
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3
+Phases execute in numeric order: 1 -> 2 -> 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Service Foundation | 6/6 | Complete | 2026-03-06 |
-| 2. Kubernetes and Delivery Pipeline | 0/4 | Planning complete | - |
-| 3. Observability, Automation, and Validation | 0/TBD | Not started | - |
+| 2. Kubernetes and Delivery Pipeline | 4/4 | Complete | 2026-03-08 |
+| 3. Observability, Automation, and Validation | 0/4 | Not started | - |

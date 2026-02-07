@@ -1,0 +1,21 @@
+# Kibana Helm values for elastic/kibana chart v8.5.1
+# Connects to single-node Elasticsearch in the same namespace
+
+# Default ES service name from elastic/elasticsearch chart
+elasticsearchHosts: "http://elasticsearch-master:9200"
+
+replicas: 1
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "512Mi"
+  limits:
+    cpu: "500m"
+    memory: "1Gi"
+
+service:
+  type: ClusterIP
+  port: 5601
+
+healthCheckPath: "/api/status"
