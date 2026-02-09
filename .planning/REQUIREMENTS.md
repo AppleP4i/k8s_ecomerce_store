@@ -100,9 +100,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Logging
 
-- [ ] **LOG-01**: ELK stack deployed (Elasticsearch + Kibana + Filebeat as DaemonSet)
-- [ ] **LOG-02**: Filebeat collects structured JSON logs from all service pods
-- [ ] **LOG-03**: Kibana index patterns configured per service
+- [x] **LOG-01**: ELK stack deployed (Elasticsearch + Kibana + Filebeat as DaemonSet)
+- [x] **LOG-02**: Filebeat collects structured JSON logs from all service pods
+- [x] **LOG-03**: Kibana index patterns configured per service
 
 ### Ansible
 
