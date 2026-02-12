@@ -50,6 +50,3 @@ env:
 
 secrets:
   DB_PASSWORD: "postgres"
-
-serviceMonitor:
-  enabled: true
