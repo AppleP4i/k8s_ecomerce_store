@@ -55,3 +55,6 @@ env:
   ORDER_SERVICE_URL: "http://order-service:3002"
   PAYMENT_SERVICE_URL: "http://payment-service:3003"
   NOTIFICATION_SERVICE_URL: "http://notification-service:3004"
+
+serviceMonitor:
+  enabled: true
