@@ -1,0 +1,17 @@
+---
+- name: Provision K8s Ecommerce Infrastructure
+  hosts: all
+  become: true
+  gather_facts: true
+
+  roles:
+    - role: k3s-install
+      tags: [k3s]
+    - role: namespaces
+      tags: [namespaces]
+    - role: ingress-controller
+      tags: [ingress]
+    - role: monitoring-stack
+      tags: [monitoring]
+    - role: logging-stack
+      tags: [logging]

@@ -1,0 +1,9 @@
+---
+all:
+  hosts:
+    localhost:
+      ansible_connection: local
+      ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  vars:
+    k3s_version: "v1.31.4+k3s1"
+    k3s_extra_server_args: "--disable traefik --write-kubeconfig-mode 644"

@@ -1,0 +1,54 @@
+---
+- name: Add ingress-nginx Helm repository
+  kubernetes.core.helm_repository:
+    name: ingress-nginx
+    repo_url: https://kubernetes.github.io/ingress-nginx
+
+- name: Deploy NGINX Ingress Controller
+  kubernetes.core.helm:
+    name: "{{ ingress_nginx_release_name }}"
+    chart_ref: ingress-nginx/ingress-nginx
+    chart_version: "{{ ingress_nginx_chart_version }}"
+    release_namespace: "{{ ingress_nginx_namespace }}"
+    create_namespace: true
+    wait: true
+    timeout: "5m0s"
+    values:
+      controller:
+        metrics:
+          enabled: true
+
+- name: Check if metrics-server is available
+  ansible.builtin.command: kubectl get deployment metrics-server -n kube-system
+  register: metrics_server_check
+  changed_when: false
+  failed_when: false
+
+- name: Add metrics-server Helm repository
+  kubernetes.core.helm_repository:
+    name: metrics-server
+    repo_url: https://kubernetes-sigs.github.io/metrics-server/
+  when: metrics_server_check.rc != 0
+
+- name: Deploy metrics-server via Helm
+  kubernetes.core.helm:
+    name: metrics-server
+    chart_ref: metrics-server/metrics-server
+    release_namespace: kube-system
+    wait: true
+    timeout: "3m0s"
+    values:
+      args:
+        - "--kubelet-insecure-tls"
+  when: metrics_server_check.rc != 0
+
+- name: Verify Ingress Controller is running
+  ansible.builtin.command: >
+    kubectl get pods -n {{ ingress_nginx_namespace }}
+    -l app.kubernetes.io/name=ingress-nginx
+    -o jsonpath='{.items[0].status.phase}'
+  register: ingress_status
+  retries: 6
+  delay: 10
+  until: ingress_status.stdout == "Running"
+  changed_when: false

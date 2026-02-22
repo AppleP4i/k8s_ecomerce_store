@@ -94,15 +94,15 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Monitoring
 
-- [ ] **MON-01**: kube-prometheus-stack deployed via Helm (Prometheus + Grafana + Alertmanager)
-- [ ] **MON-02**: ServiceMonitor CRDs for scraping /metrics from all services
-- [ ] **MON-03**: Grafana dashboard per service showing key metrics
+- [x] **MON-01**: kube-prometheus-stack deployed via Helm (Prometheus + Grafana + Alertmanager)
+- [x] **MON-02**: ServiceMonitor CRDs for scraping /metrics from all services
+- [x] **MON-03**: Grafana dashboard per service showing key metrics
 
 ### Logging
 
-- [ ] **LOG-01**: ELK stack deployed (Elasticsearch + Kibana + Filebeat as DaemonSet)
-- [ ] **LOG-02**: Filebeat collects structured JSON logs from all service pods
-- [ ] **LOG-03**: Kibana index patterns configured per service
+- [x] **LOG-01**: ELK stack deployed (Elasticsearch + Kibana + Filebeat as DaemonSet)
+- [x] **LOG-02**: Filebeat collects structured JSON logs from all service pods
+- [x] **LOG-03**: Kibana index patterns configured per service
 
 ### Ansible
 
@@ -112,9 +112,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Load Testing
 
-- [ ] **K6-01**: k6 script for product CRUD operations
-- [ ] **K6-02**: k6 script for order creation → payment → notification flow
-- [ ] **K6-03**: k6 scripts with VU ramp-up patterns
+- [x] **K6-01**: k6 script for product CRUD operations
+- [x] **K6-02**: k6 script for order creation → payment → notification flow
+- [x] **K6-03**: k6 scripts with VU ramp-up patterns
 
 ## v2 Requirements
 

@@ -1,0 +1,148 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-product-service
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+  annotations:
+    grafana_folder: "K8s Ecommerce"
+data:
+  product-service.json: |-
+    {
+      "uid": "k8s-ecommerce-product-service",
+      "title": "K8s Ecommerce - Product Service",
+      "description": "Product service metrics and performance",
+      "tags": ["ecommerce", "product-service"],
+      "timezone": "browser",
+      "refresh": "10s",
+      "time": {
+        "from": "now-1h",
+        "to": "now"
+      },
+      "templating": {
+        "list": [
+          {
+            "name": "datasource",
+            "type": "datasource",
+            "query": "prometheus",
+            "current": {
+              "text": "Prometheus",
+              "value": "Prometheus"
+            }
+          }
+        ]
+      },
+      "panels": [
+        {
+          "id": 1,
+          "title": "Product Stock Levels",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 24, "x": 0, "y": 0 },
+          "targets": [
+            {
+              "expr": "product_stock_gauge{job=~\".*product-service.*\"}",
+              "legendFormat": "product {{ productId }}",
+              "datasource": { "type": "prometheus", "uid": "${datasource}" }
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "title": "HTTP Request Rate",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+          "targets": [
+            {
+              "expr": "sum(rate(http_request_duration_seconds_count{job=~\".*product-service.*\"}[5m])) by (method, code)",
+              "legendFormat": "{{ method }} {{ code }}",
+              "datasource": { "type": "prometheus", "uid": "${datasource}" }
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "reqps"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "title": "HTTP Error Rate (5xx)",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+          "targets": [
+            {
+              "expr": "sum(rate(http_request_duration_seconds_count{job=~\".*product-service.*\", code=~\"5..\"}[5m]))",
+              "legendFormat": "5xx errors/s",
+              "datasource": { "type": "prometheus", "uid": "${datasource}" }
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "reqps"
+            }
+          }
+        },
+        {
+          "id": 4,
+          "title": "Process CPU Usage",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+          "targets": [
+            {
+              "expr": "rate(process_cpu_seconds_total{job=~\".*product-service.*\"}[5m])",
+              "legendFormat": "CPU usage",
+              "datasource": { "type": "prometheus", "uid": "${datasource}" }
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "percentunit"
+            }
+          }
+        },
+        {
+          "id": 5,
+          "title": "Process Resident Memory",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+          "targets": [
+            {
+              "expr": "process_resident_memory_bytes{job=~\".*product-service.*\"}",
+              "legendFormat": "RSS memory",
+              "datasource": { "type": "prometheus", "uid": "${datasource}" }
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "bytes"
+            }
+          }
+        },
+        {
+          "id": 6,
+          "title": "Event Loop Lag",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 24, "x": 0, "y": 24 },
+          "targets": [
+            {
+              "expr": "nodejs_eventloop_lag_seconds{job=~\".*product-service.*\"}",
+              "legendFormat": "event loop lag",
+              "datasource": { "type": "prometheus", "uid": "${datasource}" }
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "s"
+            }
+          }
+        }
+      ],
+      "schemaVersion": 39,
+      "version": 1
+    }

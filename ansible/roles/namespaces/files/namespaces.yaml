@@ -1,0 +1,28 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ecommerce
+  labels:
+    project: k8s-ecommerce
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+  labels:
+    project: k8s-ecommerce
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: logging
+  labels:
+    project: k8s-ecommerce
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: argocd
+  labels:
+    project: k8s-ecommerce
