@@ -1,0 +1,82 @@
+---
+- name: Add Elastic Helm repository
+  kubernetes.core.helm_repository:
+    name: elastic
+    repo_url: https://helm.elastic.co
+
+- name: Deploy Elasticsearch
+  kubernetes.core.helm:
+    name: elasticsearch
+    chart_ref: elastic/elasticsearch
+    chart_version: "{{ elastic_chart_version }}"
+    release_namespace: "{{ logging_namespace }}"
+    create_namespace: true
+    values_files:
+      - "{{ elasticsearch_values_file }}"
+    wait: true
+    timeout: "10m0s"
+
+- name: Wait for Elasticsearch to be ready
+  kubernetes.core.k8s_info:
+    api_version: apps/v1
+    kind: StatefulSet
+    name: elasticsearch-master
+    namespace: "{{ logging_namespace }}"
+  register: es_sts
+  retries: 15
+  delay: 10
+  until:
+    - es_sts.resources | length > 0
+    - es_sts.resources[0].status.readyReplicas | default(0) >= 1
+
+- name: Deploy Kibana
+  kubernetes.core.helm:
+    name: kibana
+    chart_ref: elastic/kibana
+    chart_version: "{{ elastic_chart_version }}"
+    release_namespace: "{{ logging_namespace }}"
+    values_files:
+      - "{{ kibana_values_file }}"
+    wait: true
+    timeout: "5m0s"
+
+- name: Deploy Filebeat
+  kubernetes.core.helm:
+    name: filebeat
+    chart_ref: elastic/filebeat
+    chart_version: "{{ elastic_chart_version }}"
+    release_namespace: "{{ logging_namespace }}"
+    values_files:
+      - "{{ filebeat_values_file }}"
+    wait: true
+
+- name: Wait for Kibana to be ready
+  kubernetes.core.k8s_info:
+    api_version: apps/v1
+    kind: Deployment
+    name: kibana-kibana
+    namespace: "{{ logging_namespace }}"
+  register: kibana_deploy
+  retries: 12
+  delay: 10
+  until:
+    - kibana_deploy.resources | length > 0
+    - kibana_deploy.resources[0].status.readyReplicas | default(0) >= 1
+
+- name: Import Kibana saved objects
+  ansible.builtin.uri:
+    url: "{{ kibana_service_url }}/api/saved_objects/_import?overwrite=true"
+    method: POST
+    headers:
+      kbn-xsrf: "true"
+    body_format: form-multipart
+    body:
+      file:
+        content: "{{ lookup('file', kibana_saved_objects_file) }}"
+        filename: saved-objects.ndjson
+        mime_type: application/x-ndjson
+    status_code: [200]
+  retries: 5
+  delay: 10
+  register: kibana_import
+  until: kibana_import.status == 200

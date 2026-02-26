@@ -1,0 +1,8 @@
+---
+elastic_chart_version: "8.5.1"
+logging_namespace: "logging"
+elasticsearch_values_file: "{{ playbook_dir }}/../logging/elasticsearch/values.yaml"
+kibana_values_file: "{{ playbook_dir }}/../logging/kibana/values.yaml"
+filebeat_values_file: "{{ playbook_dir }}/../logging/filebeat/values.yaml"
+kibana_saved_objects_file: "{{ playbook_dir }}/../logging/kibana-objects/saved-objects.ndjson"
+kibana_service_url: "http://kibana-kibana.{{ logging_namespace }}:5601"
