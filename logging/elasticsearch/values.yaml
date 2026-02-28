@@ -8,6 +8,7 @@ minimumMasterNodes: 1
 esConfig:
   elasticsearch.yml: |
     discovery.type: single-node
+    xpack.security.enabled: false
 
 resources:
   requests:
@@ -28,8 +29,3 @@ volumeClaimTemplate:
 
 # Single-node doesn't need anti-affinity
 antiAffinity: "soft"
-
-# Disable security for local demo (not production)
-extraEnvs:
-  - name: xpack.security.enabled
-    value: "false"

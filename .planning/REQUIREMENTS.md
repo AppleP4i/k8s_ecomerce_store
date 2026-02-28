@@ -106,9 +106,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Ansible
 
-- [ ] **ANSI-01**: Ansible playbook provisions minikube or k3s cluster
-- [ ] **ANSI-02**: Ansible playbook enables required addons (ingress, metrics-server)
-- [ ] **ANSI-03**: Ansible playbook sets up namespaces
+- [x] **ANSI-01**: Ansible playbook provisions minikube or k3s cluster
+- [x] **ANSI-02**: Ansible playbook enables required addons (ingress, metrics-server)
+- [x] **ANSI-03**: Ansible playbook sets up namespaces
 
 ### Load Testing
 

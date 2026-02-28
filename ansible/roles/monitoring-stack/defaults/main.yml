@@ -1,5 +1,5 @@
 ---
-kube_prometheus_stack_chart_version: "82.6.1"
+kube_prometheus_stack_chart_version: "69.8.0"
 kube_prometheus_stack_release_name: "kube-prom-stack"
 monitoring_namespace: "monitoring"
 monitoring_values_file: "{{ playbook_dir }}/../monitoring/kube-prometheus-stack/values.yaml"

@@ -13,8 +13,9 @@ Build a complete, demo-ready microservice e-commerce platform with end-to-end De
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Service Foundation** - Five NestJS services running end-to-end via Docker Compose with Kafka, PostgreSQL, and full operational endpoints
-- [ ] **Phase 2: Kubernetes and Delivery Pipeline** - All services deployed on minikube/k3s with Helm charts, GitLab CI, and ArgoCD GitOps
-- [ ] **Phase 3: Observability, Automation, and Validation** - Prometheus/Grafana monitoring, ELK logging, Ansible provisioning, and k6 load testing
+- [x] **Phase 2: Kubernetes and Delivery Pipeline** - All services deployed on minikube/k3s with Helm charts, GitLab CI, and ArgoCD GitOps
+- [x] **Phase 3: Observability, Automation, and Validation** - Prometheus/Grafana monitoring, ELK logging, Ansible provisioning, and k6 load testing
+- [ ] **Phase 4: Deployment Fixes and Codebase Cleanup** - Fix config issues blocking actual deployment, clean up superseded raw K8s manifests
 
 ## Phase Details
 
@@ -50,8 +51,8 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Helm charts for product-service, order-service, payment-service (Deployment, Service, ConfigMap, Secret, HPA)
-- [ ] 02-02-PLAN.md — Helm charts for notification-service and api-gateway (including NGINX Ingress)
+- [x] 02-01-PLAN.md — Helm charts for product-service, order-service, payment-service (Deployment, Service, ConfigMap, Secret, HPA)
+- [x] 02-02-PLAN.md — Helm charts for notification-service and api-gateway (including NGINX Ingress)
 - [x] 02-03-PLAN.md — GitLab CI monorepo pipeline (4 stages: lint, test, build, push)
 - [x] 02-04-PLAN.md — ArgoCD Application CRDs and infrastructure setup documentation
 
@@ -67,18 +68,36 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — Prometheus/Grafana monitoring stack (kube-prometheus-stack values, ServiceMonitors, dashboards, alerts)
-- [ ] 03-02-PLAN.md — ELK logging stack (Elasticsearch, Kibana, Filebeat values, saved objects)
-- [ ] 03-03-PLAN.md — k6 load test scripts (product CRUD, order flow, ramp-up/spike/stress scenarios)
-- [ ] 03-04-PLAN.md — Ansible provisioning playbooks (k3s, namespaces, ingress, monitoring, logging roles)
+- [x] 03-01-PLAN.md — Prometheus/Grafana monitoring stack (kube-prometheus-stack values, ServiceMonitors, dashboards, alerts)
+- [x] 03-02-PLAN.md — ELK logging stack (Elasticsearch, Kibana, Filebeat values, saved objects)
+- [x] 03-03-PLAN.md — k6 load test scripts (product CRUD, order flow, ramp-up/spike/stress scenarios)
+- [x] 03-04-PLAN.md — Ansible provisioning playbooks (k3s, namespaces, ingress, monitoring, logging roles)
+
+### Phase 4: Deployment Fixes and Codebase Cleanup
+**Goal**: Fix configuration issues that would prevent actual cluster deployment and clean up superseded raw Kubernetes manifests — kube-prometheus-stack chart version is valid, Elasticsearch starts with security disabled, Helm values have no unused env vars, and k8s/ directory is either removed or documented as reference-only
+**Depends on**: Phase 3
+**Requirements**: MON-01, LOG-01, HELM-02, K8S-01, K8S-02, K8S-03, K8S-04, GATE-01
+**Gap Closure**: Closes gaps from v1.0 milestone audit
+**Success Criteria** (what must be TRUE):
+  1. `helm search repo prometheus-community/kube-prometheus-stack --version <configured-version>` returns a valid result (chart version exists)
+  2. Elasticsearch values.yaml uses `esConfig` format for xpack.security.enabled (not extraEnvs with dots)
+  3. `helm/product-service/values.yaml` contains no KAFKA_BROKER env var
+  4. k8s/ directory is either removed or contains a README noting it is superseded by Helm charts
+  5. k8s/ingress.yaml no longer has `rewrite-target: /` annotation (or is removed with the directory)
+**Plans**: 2 plans
+
+Plans:
+- [ ] 04-01-PLAN.md — Fix monitoring chart version, Elasticsearch security config, and unused Helm env var
+- [ ] 04-02-PLAN.md — Remove superseded k8s/ raw manifest directory
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Service Foundation | 6/6 | Complete | 2026-03-06 |
 | 2. Kubernetes and Delivery Pipeline | 4/4 | Complete | 2026-03-08 |
-| 3. Observability, Automation, and Validation | 3/4 | In Progress|  |
+| 3. Observability, Automation, and Validation | 4/4 | Complete | 2026-03-08 |
+| 4. Deployment Fixes and Codebase Cleanup | 0/2 | In Progress | — |
