@@ -15,7 +15,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Service Foundation** - Five NestJS services running end-to-end via Docker Compose with Kafka, PostgreSQL, and full operational endpoints
 - [x] **Phase 2: Kubernetes and Delivery Pipeline** - All services deployed on minikube/k3s with Helm charts, GitLab CI, and ArgoCD GitOps
 - [x] **Phase 3: Observability, Automation, and Validation** - Prometheus/Grafana monitoring, ELK logging, Ansible provisioning, and k6 load testing
-- [ ] **Phase 4: Deployment Fixes and Codebase Cleanup** - Fix config issues blocking actual deployment, clean up superseded raw K8s manifests
+- [x] **Phase 4: Deployment Fixes and Codebase Cleanup** - Fix config issues blocking actual deployment, clean up superseded raw K8s manifests
+- [ ] **Phase 5: Retroactive Verification and Config Cleanup** - Generate Phase 1 VERIFICATION.md, fix docker-compose config, update stale documentation
 
 ## Phase Details
 
@@ -87,17 +88,33 @@ Plans:
 **Plans**: 2 plans
 
 Plans:
-- [ ] 04-01-PLAN.md — Fix monitoring chart version, Elasticsearch security config, and unused Helm env var
-- [ ] 04-02-PLAN.md — Remove superseded k8s/ raw manifest directory
+- [x] 04-01-PLAN.md — Fix monitoring chart version, Elasticsearch security config, and unused Helm env var
+- [x] 04-02-PLAN.md — Remove superseded k8s/ raw manifest directory
+
+### Phase 5: Retroactive Verification and Config Cleanup
+**Goal**: Close audit gaps — generate Phase 1 VERIFICATION.md to formally verify 40 requirements, remove extraneous KAFKA_BROKER config from docker-compose product-service, and fix stale documentation entries
+**Depends on**: Phase 4
+**Requirements**: PROD-01, PROD-02, PROD-03, PROD-04, PROD-05, PROD-06, PROD-07, ORDR-01, ORDR-02, ORDR-03, ORDR-04, ORDR-05, ORDR-06, ORDR-07, PYMT-01, PYMT-02, PYMT-03, PYMT-04, PYMT-05, NOTF-01, NOTF-02, NOTF-03, NOTF-04, GATE-01, GATE-02, GATE-03, GATE-04, GATE-05, XCUT-01, XCUT-02, XCUT-03, XCUT-04, XCUT-05, XCUT-06, XCUT-07, XCUT-08, XCUT-09, DOCK-01, DOCK-02, DOCK-03, DOCK-04
+**Gap Closure**: Closes verification gap from v1.0 milestone audit
+**Success Criteria** (what must be TRUE):
+  1. Phase 1 VERIFICATION.md exists and reports all 40 requirements as verified against actual codebase
+  2. docker-compose.yml product-service has no KAFKA_BROKER env var and no kafka/kafka-init in depends_on
+  3. REQUIREMENTS.md traceability rows for Phase 5 show Complete instead of Pending
+**Plans**: 2 plans
+
+Plans:
+- [ ] 05-01-PLAN.md — Phase 1 VERIFICATION.md generation (40 requirements verified against codebase)
+- [ ] 05-02-PLAN.md — Docker-compose config cleanup and REQUIREMENTS.md traceability update
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Service Foundation | 6/6 | Complete | 2026-03-06 |
 | 2. Kubernetes and Delivery Pipeline | 4/4 | Complete | 2026-03-08 |
 | 3. Observability, Automation, and Validation | 4/4 | Complete | 2026-03-08 |
-| 4. Deployment Fixes and Codebase Cleanup | 0/2 | In Progress | — |
+| 4. Deployment Fixes and Codebase Cleanup | 2/2 | Complete | 2026-03-08 |
+| 5. Retroactive Verification and Config Cleanup | 0/2 | Pending | — |

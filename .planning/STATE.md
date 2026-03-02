@@ -2,15 +2,15 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: complete
-stopped_at: Completed 03-04-PLAN.md (all phases complete)
-last_updated: "2026-03-07T23:59:12.231Z"
-last_activity: "2026-03-08 — Ansible provisioning playbook with k3s, ingress, monitoring-stack, and logging-stack roles"
+status: executing
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-03-08T16:04:53.405Z"
+last_activity: 2026-03-08 — Removed superseded k8s/ raw manifest directory, helm/ is sole deployment source
 progress:
-  total_phases: 3
-  completed_phases: 3
-  total_plans: 14
-  completed_plans: 14
+  total_phases: 4
+  completed_phases: 4
+  total_plans: 16
+  completed_plans: 16
   percent: 100
 ---
 
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-05)
 
 **Core value:** Demonstrate a complete, working microservice architecture with end-to-end DevOps pipeline — from code to deployment to monitoring — that compiles, runs, and can be demoed locally on minikube/k3s
-**Current focus:** All 3 phases complete — full microservice architecture with CI/CD, monitoring, logging, and provisioning
+**Current focus:** Phase 4 gap closure — deployment fixes and codebase cleanup
 
 ## Current Position
 
-Phase: 3 of 3 (Observability, Automation, and Validation)
-Plan: 4 of 4 in current phase (completed)
-Status: Complete
-Last activity: 2026-03-08 — Ansible provisioning playbook with k3s, ingress, monitoring-stack, and logging-stack roles
+Phase: 4 of 4 (Deployment Fixes and Codebase Cleanup)
+Plan: 2 of 2 in current phase (completed)
+Status: In Progress
+Last activity: 2026-03-08 — Removed superseded k8s/ raw manifest directory, helm/ is sole deployment source
 
 Progress: [██████████] 100%
 
@@ -62,6 +62,8 @@ Progress: [██████████] 100%
 | Phase 03 P03 | 2min | 2 tasks | 7 files |
 | Phase 03 P01 | 3min | 2 tasks | 24 files |
 | Phase 03 P04 | 3min | 2 tasks | 13 files |
+| Phase 04 P01 | 2min | 2 tasks | 3 files |
+| Phase 04 P02 | 2min | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -110,6 +112,9 @@ Recent decisions affecting current work:
 - [Phase 03]: kubernetes.core.helm with values_files for referencing monitoring/logging values (playbook_dir-relative paths)
 - [Phase 03]: ansible.builtin.find + loop for dashboard ConfigMap discovery instead of fileglob lookup
 - [Phase 03]: Metrics-server installed via Helm fallback only if k3s built-in is not present
+- [Phase 04]: kube-prometheus-stack chart version 69.8.0 chosen as known stable release (82.6.1 does not exist)
+- [Phase 04]: Elasticsearch xpack.security.enabled moved to esConfig YAML block (dots in extraEnvs env var names cause startup failures)
+- [Phase 04]: Added k8s/ to .gitignore to prevent accidental re-inclusion of superseded raw manifests
 
 ### Pending Todos
 
@@ -123,6 +128,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-07T23:57:02Z
-Stopped at: Completed 03-04-PLAN.md (all phases complete)
+Last session: 2026-03-08T16:04:53.400Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None

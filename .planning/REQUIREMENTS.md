@@ -157,13 +157,29 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| *(populated by roadmapper)* | | |
+| PROD-01 through PROD-07 | Phase 1 | Complete |
+| ORDR-01 through ORDR-07 | Phase 1 | Complete |
+| PYMT-01 through PYMT-05 | Phase 1 | Complete |
+| NOTF-01 through NOTF-04 | Phase 1 | Complete |
+| GATE-01 through GATE-05 | Phase 1 | Complete |
+| XCUT-01 through XCUT-09 | Phase 1 | Complete |
+| DOCK-01 through DOCK-04 | Phase 1 | Complete |
+| K8S-01 through K8S-06 | Phase 2 | Complete |
+| HELM-01 through HELM-03 | Phase 2 | Complete |
+| CICD-01 through CICD-05 | Phase 2 | Complete |
+| MON-01 through MON-03 | Phase 3 | Complete |
+| LOG-01 through LOG-03 | Phase 3 | Complete |
+| ANSI-01 through ANSI-03 | Phase 3 | Complete |
+| K6-01 through K6-03 | Phase 3 | Complete |
+| MON-01, LOG-01, HELM-02 | Phase 4 Plan 1 (gap closure) | Complete |
+| K8S-01-04, GATE-01 | Phase 4 Plan 2 (gap closure) | Pending |
 
 **Coverage:**
-- v1 requirements: 48 total
-- Mapped to phases: 0
-- Unmapped: 48 ⚠️
+- v1 requirements: 67 total
+- Mapped to phases: 67
+- Unmapped: 0 ✓
+- Gap closure (Phase 4): 8 requirements getting deployment config fixes
 
 ---
 *Requirements defined: 2026-03-05*
-*Last updated: 2026-03-05 after initial definition*
+*Last updated: 2026-03-08 after gap closure phase creation*

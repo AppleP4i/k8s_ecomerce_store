@@ -1,5 +1,8 @@
 .planning/
 
+# Superseded raw K8s manifests (use helm/ instead)
+k8s/
+
 # Dependencies
 node_modules/
 
