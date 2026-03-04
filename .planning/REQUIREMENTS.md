@@ -172,14 +172,17 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ANSI-01 through ANSI-03 | Phase 3 | Complete |
 | K6-01 through K6-03 | Phase 3 | Complete |
 | MON-01, LOG-01, HELM-02 | Phase 4 Plan 1 (gap closure) | Complete |
-| K8S-01-04, GATE-01 | Phase 4 Plan 2 (gap closure) | Pending |
+| K8S-01-04, GATE-01 | Phase 4 Plan 2 (gap closure) | Complete |
+| PROD-01 through DOCK-04 (40 reqs) | Phase 5 (retroactive verification) | Complete |
+| DOCK-02 | Phase 5 (config cleanup) | Complete |
 
 **Coverage:**
 - v1 requirements: 67 total
 - Mapped to phases: 67
 - Unmapped: 0 ✓
-- Gap closure (Phase 4): 8 requirements getting deployment config fixes
+- Gap closure (Phase 4): 8 requirements — deployment config fixes (Complete)
+- Gap closure (Phase 5): 40 requirements — retroactive verification + config cleanup (Complete)
 
 ---
 *Requirements defined: 2026-03-05*
-*Last updated: 2026-03-08 after gap closure phase creation*
+*Last updated: 2026-03-08 after milestone audit gap closure planning*

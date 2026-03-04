@@ -12,22 +12,21 @@ Demonstrate a complete, working microservice architecture with end-to-end DevOps
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ 5 NestJS services with health, metrics, and Swagger endpoints — v1.0
+- ✓ PostgreSQL per service with TypeORM migrations and seed data — v1.0
+- ✓ Apache Kafka for async eventing (order→payment, order→notification, payment→notification) — v1.0
+- ✓ Docker + Docker Compose for local development — v1.0
+- ✓ Helm charts for each service — v1.0
+- ✓ GitLab CI/CD pipeline — v1.0
+- ✓ ArgoCD GitOps application manifest — v1.0
+- ✓ Ansible playbooks for K8s cluster setup (k3s) — v1.0
+- ✓ Prometheus + Grafana monitoring stack — v1.0
+- ✓ ELK Stack for centralized logging — v1.0
+- ✓ k6 load test scripts — v1.0
 
 ### Active
 
-- [ ] 5 NestJS services with health, metrics, and Swagger endpoints
-- [ ] PostgreSQL per service with TypeORM migrations and seed data
-- [ ] Apache Kafka for async eventing (order→payment, order→notification, payment→notification)
-- [ ] Docker + Docker Compose for local development
-- [ ] Kubernetes manifests (Deployment, Service, ConfigMap, Ingress, HPA)
-- [ ] Helm charts for each service
-- [ ] GitLab CI/CD pipeline
-- [ ] ArgoCD GitOps application manifest
-- [ ] Ansible playbooks for K8s cluster setup (minikube/k3s)
-- [ ] Prometheus + Grafana monitoring stack
-- [ ] ELK Stack for centralized logging
-- [ ] k6 load test scripts
+(None — next milestone not yet defined)
 
 ### Out of Scope
 
@@ -40,12 +39,15 @@ Demonstrate a complete, working microservice architecture with end-to-end DevOps
 ## Context
 
 - **Purpose:** Learning/portfolio project demonstrating microservices + K8s + DevOps
+- **Current state:** Shipped v1.0 with 3,307 LOC TypeScript across 252 files. All 67 requirements verified.
+- **Tech stack:** NestJS, TypeORM, PostgreSQL, Apache Kafka, Docker, Helm, GitLab CI, ArgoCD, Ansible, Prometheus, Grafana, ELK, k6
 - **E-commerce model:** Generic store — simple products (name, price, stock, category) with basic order flow
-- **Target environment:** Local Kubernetes (minikube or k3s)
+- **Target environment:** Local Kubernetes (k3s via Ansible)
 - **Service communication:** API Gateway proxies HTTP to services; Kafka for async events between order↔payment↔notification
 - **Notification approach:** Console/log-based only — no real email provider
 - **Data:** Seed data included — sample products and categories ready for demo
 - **Project root:** `k8s-ecommerce/`
+- **Known tech debt:** Unused k6 PROMETHEUS_RW_URL constant, missing SUMMARY frontmatter in Phases 2-4, Nyquist validation partial
 
 ### Service Map
 
@@ -79,11 +81,17 @@ payment-service → "payment.completed" → notification-service
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Skip auth for v1 | Focus on infrastructure and service architecture first | — Pending |
-| Broader Kafka eventing | Demonstrate realistic async patterns beyond just order→notification | — Pending |
-| Console-only notifications | No external email dependency; simpler for portfolio demo | — Pending |
-| Local K8s (minikube/k3s) | Portfolio project doesn't need cloud; keeps it reproducible | — Pending |
-| Seed data included | Makes the project demo-ready without manual setup | — Pending |
+| Skip auth for v1 | Focus on infrastructure and service architecture first | ✓ Good — kept scope manageable |
+| Broader Kafka eventing | Demonstrate realistic async patterns beyond just order→notification | ✓ Good — 4 event types across 3 services |
+| Console-only notifications | No external email dependency; simpler for portfolio demo | ✓ Good — works for demo |
+| Local K8s (minikube/k3s) | Portfolio project doesn't need cloud; keeps it reproducible | ✓ Good — Ansible automates k3s setup |
+| Seed data included | Makes the project demo-ready without manual setup | ✓ Good — demo-ready on first compose up |
+| TypeORM synchronize: false | Production-grade migrations from day one | ✓ Good — no accidental schema drift |
+| nestjs-cls v6 for NestJS 11 | v4 peer dep conflict; v6 resolves compatibility | ✓ Good — correlation ID works across all services |
+| apache/kafka:3.9.0 over bitnami | Official KRaft support, no Zookeeper needed | ✓ Good — simpler compose, fewer containers |
+| Controller-based proxy in gateway | Enables Swagger aggregation (GATE-05) | ✓ Good — all service APIs visible in gateway Swagger |
+| YAML anchors in CI | DRY change detection across 20 CI jobs | ✓ Good — maintainable pipeline |
+| esConfig over extraEnvs for ES | Dots in env var names cause ES startup failures | ✓ Good — resolved Phase 4 deployment fix |
 
 ---
-*Last updated: 2026-03-05 after initialization*
+*Last updated: 2026-03-09 after v1.0 milestone*
